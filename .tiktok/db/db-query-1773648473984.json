@@ -1,0 +1,9 @@
+{
+  "query": "CREATE TABLE `hashtags` (\n\t`id` int AUTO_INCREMENT NOT NULL,\n\t`tag` varchar(100) NOT NULL UNIQUE,\n\t`count` int NOT NULL DEFAULT 0,\n\t`createdAt` timestamp NOT NULL DEFAULT (now()),\n\tCONSTRAINT `hashtags_id` PRIMARY KEY(`id`)\n);\n\nCREATE TABLE `video_hashtags` (\n\t`id` int AUTO_INCREMENT NOT NULL,\n\t`videoId` int NOT NULL,\n\t`hashtagId` int NOT NULL,\n\t`createdAt` timestamp NOT NULL DEFAULT (now()),\n\tCONSTRAINT `video_hashtags_id` PRIMARY KEY(`id`)\n);\n\nCREATE TABLE `messages` (\n\t`id` int AUTO_INCREMENT NOT NULL,\n\t`senderId` int NOT NULL,\n\t`recipientId` int NOT NULL,\n\t`content` text NOT NULL,\n\t`read` boolean NOT NULL DEFAULT false,\n\t`createdAt` timestamp NOT NULL DEFAULT (now()),\n\tCONSTRAINT `messages_id` PRIMARY KEY(`id`)\n);\n\nALTER TABLE `videos` ADD `lastViewedAt` timestamp;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway04.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 4HfuSXcMnseGaCN.root --database hY6GDoLuAwSo5H9jQDajfd --execute CREATE TABLE `hashtags` (\n\t`id` int AUTO_INCREMENT NOT NULL,\n\t`tag` varchar(100) NOT NULL UNIQUE,\n\t`count` int NOT NULL DEFAULT 0,\n\t`createdAt` timestamp NOT NULL DEFAULT (now()),\n\tCONSTRAINT `hashtags_id` PRIMARY KEY(`id`)\n);\n\nCREATE TABLE `video_hashtags` (\n\t`id` int AUTO_INCREMENT NOT NULL,\n\t`videoId` int NOT NULL,\n\t`hashtagId` int NOT NULL,\n\t`createdAt` timestamp NOT NULL DEFAULT (now()),\n\tCONSTRAINT `video_hashtags_id` PRIMARY KEY(`id`)\n);\n\nCREATE TABLE `messages` (\n\t`id` int AUTO_INCREMENT NOT NULL,\n\t`senderId` int NOT NULL,\n\t`recipientId` int NOT NULL,\n\t`content` text NOT NULL,\n\t`read` boolean NOT NULL DEFAULT false,\n\t`createdAt` timestamp NOT NULL DEFAULT (now()),\n\tCONSTRAINT `messages_id` PRIMARY KEY(`id`)\n);\n\nALTER TABLE `videos` ADD `lastViewedAt` timestamp;",
+  "rows": [],
+  "messages": [],
+  "stdout": "",
+  "stderr": "",
+  "execution_time_ms": 1473
+}
